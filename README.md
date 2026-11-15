@@ -28,7 +28,13 @@ Requires Node.js 20.9 or newer.
 2. Run `npm install`, then `npm run dev` in this directory.
 3. Open `http://localhost:3001`.
 
-Next.js proxies `/api/*` to the backend. To use another backend origin, copy `.env.example` to `.env.local`, set `BACKEND_ORIGIN`, and restart Next.js. The backend origin must be reachable from the Next.js server. If deploying behind a proxy, use HTTPS and configure the origin appropriately.
+The frontend reads `NEXT_PUBLIC_BACKEND_ORIGIN` from `.env.local` for browser API requests and Socket.IO notifications. Copy `.env.example` to `.env.local`, set it to the backend origin, and restart Next.js:
+
+```text
+NEXT_PUBLIC_BACKEND_ORIGIN=https://api.example.com
+```
+
+The `/api/*` rewrite remains available for server-side compatibility and uses `BACKEND_ORIGIN` when provided. The backend origin must be reachable from the browser for API requests and Socket.IO. Use HTTPS outside local development.
 
 The backend currently prints email OTP codes to its console in development; it does not deliver them by email or SMS. Post and pet forms accept public photo URLs rather than attachments from the private upload library. Nearby browsing uses a one-time browser location lookup and also works without signing in.
 # lost-pets-fe

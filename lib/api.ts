@@ -11,11 +11,13 @@ export type AppNotification = { _id: string; post: string; title: string; body: 
 export type EligiblePosterPost = Pick<PetPost, 'title' | 'description' | 'species' | 'breed' | 'photos' | 'location' | 'occurredAt' | 'status'> & { _id: string };
 export type PosterData = { _id: string; postId: string; heading: string; title: string; description: string; mobileNumber?: string; rewardAmount?: number; currency?: string; shortUrl: string; qrCodeDataUrl: string; species?: string; breed?: string; photo?: string; location: { coordinates: [number, number] }; occurredAt: string; status: string; createdAt: string };
 export const labels: Record<PostType, string> = { lost: 'Lost pet', sighting: 'Sighting', rescue: 'Found stray' };
+const configuredBackendOrigin = process.env.NEXT_PUBLIC_BACKEND_ORIGIN?.trim();
+export const backendOrigin = configuredBackendOrigin ? configuredBackendOrigin.replace(/\/$/, '') : '';
 
 export async function api<T>(path: string, options: { method?: string; body?: unknown; token?: string } = {}): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`/api${path}`, { method: options.method || 'GET', headers: { ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}) }, ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}), cache: 'no-store' });
+    response = await fetch(`${backendOrigin}/api${path}`, { method: options.method || 'GET', headers: { ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}) }, ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}), cache: 'no-store' });
   } catch { throw new Error('Could not reach the server. Please check your connection and try again.'); }
   const data = await response.json().catch(() => null);
   if (!response.ok) {
