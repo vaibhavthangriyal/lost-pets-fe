@@ -26,7 +26,7 @@ Requires Node.js 20.9 or newer.
 
 1. Set up and start MongoDB and the NestJS API as described in `../backend/README.md` (default `http://localhost:3000`).
 2. Run `npm install`, then `npm run dev` in this directory.
-3. Open `http://localhost:3001`.
+3. Open `http://localhost:4001`.
 
 The frontend reads `NEXT_PUBLIC_BACKEND_ORIGIN` from `.env.local` for browser API requests and Socket.IO notifications. Copy `.env.example` to `.env.local`, then set the backend origin and Google web client ID:
 
@@ -35,7 +35,7 @@ NEXT_PUBLIC_BACKEND_ORIGIN=https://api.example.com
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=your-google-web-client-id.apps.googleusercontent.com
 ```
 
-Create a Web application OAuth client in Google Cloud and add the web app origins (for local development, `http://localhost:3001`) to its authorized JavaScript origins. Set the same client ID as `GOOGLE_CLIENT_ID` in the backend environment so the backend can verify credentials. The browser variable is public; keep `GOOGLE_CLIENT_SECRET` on the backend only. Restart both apps after changing configuration. The Google button appears in the login dialog when `NEXT_PUBLIC_GOOGLE_CLIENT_ID` is set; email and SMS login remain available otherwise.
+Create a Web application OAuth client in Google Cloud and add the web app origins (for local development, `http://localhost:4001`) to its authorized JavaScript origins. Set the same client ID as `GOOGLE_CLIENT_ID` in the backend environment so the backend can verify credentials. The browser variable is public; keep `GOOGLE_CLIENT_SECRET` on the backend only. Restart both apps after changing configuration. The Google button appears in the login dialog when `NEXT_PUBLIC_GOOGLE_CLIENT_ID` is set; email and SMS login remain available otherwise.
 
 The `/api/*` rewrite remains available for server-side compatibility and uses `BACKEND_ORIGIN` when provided. The backend origin must be reachable from the browser for API requests and Socket.IO. Use HTTPS outside local development.
 
