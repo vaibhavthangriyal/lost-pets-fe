@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "sh -c 'set -a; [ ! -f .env ] || . .env; exec next dev'",
+    "dev"  : "next dev",
     "build": "next build",
-    "start": "sh -c 'set -a; [ ! -f .env ] || . .env; exec next start'"
+    "start": "next start",
+    "lint" : "eslint"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
